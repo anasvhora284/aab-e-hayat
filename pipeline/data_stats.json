@@ -1,9 +1,9 @@
 {
   "chapters": 145,
-  "llm": 0,
-  "fallback": 145,
-  "pages": 756,
-  "paras": 10263,
-  "dialogues": 4428,
-  "speakers": 0
+  "llm": 145,
+  "fallback": 0,
+  "pages": 882,
+  "paras": 11258,
+  "dialogues": 5015,
+  "speakers": 3590
 }

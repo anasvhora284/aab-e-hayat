@@ -1,0 +1,8 @@
+[build]
+  publish = "site"
+
+# Browsers must always re-check the service worker so updates roll out.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

@@ -2,7 +2,7 @@ node_modules/
 __pycache__/
 *.pyc
 pipeline/*.log
-pipeline/run_full.out
+pipeline/run_*.out
 .DS_Store
 .playwright-mcp/
 !*.md
