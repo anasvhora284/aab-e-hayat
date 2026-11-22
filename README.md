@@ -42,3 +42,11 @@ cd pipeline/tests && npm install
 python3 -m http.server 8123 --directory ../../site &
 node smoke_new.js
 ```
+
+## Deploy
+
+Live at https://aabehayat.anasvhora.tech (Netlify site `aab-e-hayat-anasvhora`, DNS on Netlify).
+
+```bash
+netlify deploy --prod --dir site
+```
