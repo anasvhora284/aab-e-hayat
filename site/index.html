@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0f5c4e">
+  <title>Aab-e-Hayat — A Reading Edition</title>
+  <meta name="description" content="A quiet, offline reading edition of Aab-e-Hayat by Umera Ahmed, in Roman English / Hinglish. 145 chapters, chapter and page navigation, search, bookmarks and themes.">
+  <link rel="icon" href="cover.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="preload" href="book-cover.jpg" as="image">
+  <script src="theme-init.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the book</a>
+
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open chapters" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+
+    <a class="brand" href="#/" id="homeBtn" aria-label="Aab-e-Hayat, home">
+      <img src="cover.svg" alt="" width="34" height="34">
+      <span class="brand-text">Aab-e-Hayat<small>A reading edition</small></span>
+    </a>
+
+    <div class="topbar-spacer"></div>
+
+    <button class="search-trigger" id="searchBtn" aria-label="Search the book" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <span>Search the book</span>
+      <kbd>/</kbd>
+    </button>
+
+    <div class="topbar-actions">
+      <div class="font-group" role="group" aria-label="Text size">
+        <button id="fontDown" aria-label="Decrease text size">A−</button>
+        <button id="fontUp" aria-label="Increase text size">A+</button>
+      </div>
+      <div class="theme-wrap">
+        <button class="icon-btn" id="themeBtn" aria-label="Change theme" aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+        </button>
+        <div class="theme-menu" id="themeMenu" hidden>
+          <p class="theme-menu-title">Theme</p>
+          <button data-theme-choice="auto"><span class="swatch swatch-auto"></span>Auto</button>
+          <button data-theme-choice="light"><span class="swatch swatch-light"></span>Paper</button>
+          <button data-theme-choice="sepia"><span class="swatch swatch-sepia"></span>Sepia</button>
+          <button data-theme-choice="dark"><span class="swatch swatch-dark"></span>Midnight</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Book navigation">
+      <div class="sidebar-head">
+        <div class="sidebar-tabs" role="tablist" aria-label="Navigation">
+          <button class="sidebar-tab is-active" id="tabChapters" role="tab" aria-selected="true" aria-controls="chapterList" data-tab="chapters">Chapters</button>
+          <button class="sidebar-tab" id="tabBookmarks" role="tab" aria-selected="false" aria-controls="bookmarkList" data-tab="bookmarks">Bookmarks</button>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close chapters">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-filter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <input id="chapterFilter" type="search" placeholder="Find a chapter…" aria-label="Filter chapters" autocomplete="off">
+      </div>
+
+      <nav class="chapter-list" id="chapterList" aria-label="Chapters" role="tabpanel" aria-labelledby="tabChapters"></nav>
+      <div class="bookmark-list" id="bookmarkList" role="tabpanel" aria-labelledby="tabBookmarks" hidden></div>
+
+      <div class="sidebar-foot">
+        <button class="text-btn" id="aboutBtn">About this edition</button>
+        <span class="sidebar-count" id="sidebarCount"></span>
+      </div>
+    </aside>
+
+    <div class="scrim" id="scrim" hidden></div>
+
+    <main class="main" id="main" tabindex="-1">
+      <div class="boot" id="boot" role="status">
+        <div class="boot-mark">ع</div>
+        <p>Preparing your reading edition…</p>
+      </div>
+    </main>
+  </div>
+
+  <nav class="mobile-bar" id="mobileBar" aria-label="Reading controls" hidden>
+    <button id="mPrev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Prev</span></button>
+    <button id="mToc" aria-label="Open chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Chapters</span></button>
+    <button id="mBookmark" aria-label="Bookmark this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3z"/></svg><span>Save</span></button>
+    <button id="mNext" aria-label="Next page"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  </nav>
+
+  <div class="search-overlay" id="searchOverlay" hidden>
+    <section class="search-panel" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+      <div class="search-panel-head">
+        <div>
+          <p class="eyebrow">The whole book</p>
+          <h2 id="searchTitle">Search Aab-e-Hayat</h2>
+        </div>
+        <button class="icon-btn" id="searchClose" aria-label="Close search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <input id="searchInput" type="search" placeholder="A name, a line, a feeling…" aria-label="Search inside the book" autocomplete="off" spellcheck="false">
+        <button class="text-btn" id="searchClear" hidden>Clear</button>
+      </div>
+      <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
+      <div class="search-results" id="searchResults"></div>
+    </section>
+  </div>
+
+  <dialog class="about-dialog" id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="about-inner">
+      <button class="icon-btn about-close" id="aboutClose" aria-label="Close about dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <p class="eyebrow">About this edition</p>
+      <h2 id="aboutTitle">A quiet place for a long story.</h2>
+      <p><strong>Aab-e-Hayat</strong> is the sequel to <em>Peer-e-Kamil</em>, written by <strong>Umera Ahmed</strong>. This local reading edition presents the complete Roman English / Hinglish fan translation by <strong>Miss__Khan</strong>, formatted for comfortable offline reading.</p>
+      <div class="about-facts">
+        <div><b>145</b><span>chapters</span></div>
+        <div><b id="aboutPages">756</b><span>pages</span></div>
+        <div><b id="aboutWords">—</b><span>words</span></div>
+        <div><b id="aboutTime">—</b><span>reading time</span></div>
+      </div>
+      <p class="about-note">This is a fan translation shared for personal reading. The original story, characters and words belong to Umera Ahmed. Please do not sell or redistribute this edition. If you enjoy the story, support the original author and the translator.</p>
+      <div class="about-actions">
+        <a class="btn btn-primary" href="https://www.wattpad.com/story/397760034-aab-e-hayat-roman-english-hinglish" target="_blank" rel="noopener noreferrer">View the translation on Wattpad</a>
+        <button class="btn btn-quiet" id="aboutDone">Back to reading</button>
+      </div>
+    </div>
+  </dialog>
+
+  <button id="toTop" aria-label="Back to top" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="live" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js'));</script>
+</body>
+</html>
