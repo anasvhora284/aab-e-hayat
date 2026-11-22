@@ -1,4 +1,4 @@
-import json, os, re, sys, time, shutil, subprocess, datetime, difflib, argparse, threading
+import json, os, re, sys, time, shutil, tempfile, subprocess, datetime, difflib, argparse, threading
 from concurrent.futures import ThreadPoolExecutor
 from bs4 import BeautifulSoup
 
@@ -61,20 +61,20 @@ Rules:
 5. Split into readable paragraphs of roughly 250-650 characters at natural boundaries (scene shift, new speaker, before/after a speech). Never split a single sentence. If a single sentence is longer than 650 characters, split it only at a natural clause boundary.
 6. "speaker" is optional. Use a character name only when the text clearly identifies the speaker (e.g. Salar, Imama, Furqan, Saeeda Amma, Aamna, Jibreel). Otherwise omit the key entirely. Never guess.
 7. Output only the JSON object. No markdown fences, no notes.
+8. Do not use any tools, do not write files or run code. Answer directly.
 
 CHAPTER TEXT:
 {text}
 '''
 
 def call_agy(prompt, model, timeout=600, effort=''):
-    cmd = [AGY, '--model', model, '--json-schema', SCHEMA, '--output-format', 'json']
+    cmd = [AGY, '--model', model, '--mode', 'plan', '--json-schema', SCHEMA, '--output-format', 'json']
     if effort:
         cmd += ['--effort', effort]
     cmd += ['-p', prompt]
-    p = subprocess.run(
-        cmd,
-        cwd=WORK, capture_output=True, text=True, timeout=timeout
-    )
+    # ponytail: own empty cwd per call so parallel agents can't see/clobber each other's files
+    with tempfile.TemporaryDirectory() as tmp:
+        p = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=timeout)
     if p.returncode != 0:
         raise RuntimeError(f'agy exit {p.returncode}: {p.stderr[-800:]}')
     out = p.stdout.strip()

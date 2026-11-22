@@ -471,7 +471,7 @@
       '<article class="page-card' + (first ? ' is-first' : '') + (state.speakers ? ' show-speakers' : '') + '" id="pageCard">' + pageHTML + '</article>' +
       '<footer class="page-foot">' +
         '<button class="nav-btn prev" id="prevPage" type="button"' + (atStart ? ' disabled' : '') + '>' + ICON.left + ' Previous</button>' +
-        '<div class="page-meta">Page ' + (state.page + 1) + ' of ' + total + ' · ' + pct + '%</div>' +
+        '<div class="page-meta">Page ' + (state.page + 1) + ' of ' + total + ' · ' + (pct ? pct + '%' : '&lt;1%') + ' of book</div>' +
         '<button class="nav-btn next" id="nextPage" type="button"' + (atEnd ? ' disabled' : '') + '>Next ' + ICON.right + '</button>' +
       '</footer>' +
       '<nav class="chapter-cards" aria-label="Chapter navigation">' +
