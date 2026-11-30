@@ -1,0 +1,26 @@
+/* Static SEO pages (chapter/, 404). Loaded after styles.css. */
+html:has(body.seo-page) { height: auto; }
+body.seo-page { height: auto; min-height: 100%; overflow: auto; }
+.seo-wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 0 18px 48px; }
+.seo-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--line); margin-bottom: 26px; }
+.seo-brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--emerald-deep); }
+.seo-brand:hover { text-decoration: none; }
+.seo-top nav { display: flex; gap: 18px; font-size: 14px; font-weight: 650; }
+.seo-crumbs { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+.seo-wrap h1 { font-family: var(--font-display); font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 0 0 8px; color: var(--ink); }
+.seo-sub { margin: 0 0 20px; color: var(--muted); font-size: 15px; }
+.seo-cta { margin: 0 0 22px; }
+.seo-cta .btn { width: 100%; max-width: 420px; }
+.seo-pager { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 22px 0; font-size: 14px; font-weight: 650; }
+.seo-pager .nav-btn { padding: 10px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.seo-pager .nav-btn:hover { border-color: var(--line-strong); text-decoration: none; }
+.seo-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.seo-grid a { display: block; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); font-size: 14px; font-weight: 650; }
+.seo-grid a:hover { border-color: var(--line-strong); text-decoration: none; box-shadow: var(--shadow-sm); }
+.seo-credits { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-soft); line-height: 1.7; }
+.seo-notice { color: var(--muted); }
+.seo-404 { text-align: center; padding: 70px 0; }
+.seo-404 .seo-cta .btn { margin: 4px; width: auto; }
+.page-card { margin-top: 6px; }
+.seo-pager a { white-space: nowrap; }
+@media (max-width: 480px) { .seo-pager { font-size: 13px; } .seo-pager .nav-btn { padding: 9px 11px; } }
