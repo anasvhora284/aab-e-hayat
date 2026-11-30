@@ -448,8 +448,8 @@ img { max-width: 100%; display: block; }
   opacity: .16;
   pointer-events: none;
   filter: saturate(.8);
-  mask-image: linear-gradient(90deg, transparent, #000 35%, #000 70%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%, #000 70%, transparent);
+  mask-image: radial-gradient(ellipse closest-side, #000 45%, transparent);
+  -webkit-mask-image: radial-gradient(ellipse closest-side, #000 45%, transparent);
 }
 .hero {
   position: relative;
@@ -938,37 +938,71 @@ img { max-width: 100%; display: block; }
 .hero-resume { margin: 10px 0 0; color: var(--muted); font-size: 10.5px; letter-spacing: 0.04em; }
 
 /* ---------- cursor light (desktop fine pointers only; see cursor-light.js) ---------- */
+/* One fixed glow + CSS vars --mx/--my. Everything below is gated by body.has-cursor-light. */
 .cc-light {
-  position: fixed; top: 0; left: 0; width: 560px; height: 560px;
+  position: fixed; top: 0; left: 0; width: 640px; height: 640px;
   pointer-events: none; z-index: 9999; border-radius: 50%;
-  background: radial-gradient(circle, rgba(232, 197, 71, 0.2) 0%, rgba(232, 197, 71, 0.09) 32%, rgba(232, 197, 71, 0) 68%);
-  mix-blend-mode: screen; opacity: 0.85;
+  background: radial-gradient(circle, rgba(246, 206, 80, 0.42) 0%, rgba(232, 180, 50, 0.2) 30%, rgba(232, 180, 50, 0) 68%);
+  mix-blend-mode: screen; opacity: 1;
   will-change: transform, opacity; transition: opacity 300ms ease;
 }
-/* screen does nothing on pale paper: warm it with multiply instead */
-[data-theme="light"] .cc-light, [data-theme="sepia"] .cc-light { mix-blend-mode: multiply; opacity: 0.4; }
+/* screen does nothing on pale paper: use a warm multiply halo instead */
+[data-theme="light"] .cc-light, [data-theme="sepia"] .cc-light {
+  background: radial-gradient(circle, rgba(226, 150, 30, 0.5) 0%, rgba(226, 160, 40, 0.24) 32%, rgba(226, 160, 40, 0) 68%);
+  mix-blend-mode: multiply; opacity: 0.75;
+}
 .cc-light.is-hover { opacity: 1; }
-[data-theme="light"] .cc-light.is-hover, [data-theme="sepia"] .cc-light.is-hover { opacity: 0.55; }
-.cc-light.is-field { opacity: 0.35; }
-.cc-light.is-read, [data-theme="light"] .cc-light.is-read, [data-theme="sepia"] .cc-light.is-read { opacity: 0.18; }
+.cc-light.is-field { opacity: 0.4; }
+.cc-light.is-read { opacity: 0.45; }
+[data-theme="light"] .cc-light.is-read, [data-theme="sepia"] .cc-light.is-read { opacity: 0.3; }
 .cc-light.is-hidden, [data-theme="light"] .cc-light.is-hidden, [data-theme="sepia"] .cc-light.is-hidden { opacity: 0; }
 
-/* Text catches the light: colour nudged a little toward the accent, never lighter/fainter. */
 body.has-cursor-light {
-  --lit: radial-gradient(circle 170px at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--emerald) 38%, transparent), transparent 100%);
+  --ring: rgba(190, 125, 20, 0.95); --sheen: rgba(222, 150, 30, 0.2); --lit-c: var(--emerald);
+  --at: var(--mx, -999px) var(--my, -999px);
 }
-[data-theme="dark"] body.has-cursor-light, body.has-cursor-light[data-theme="dark"] {
-  --lit: radial-gradient(circle 170px at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--gold) 45%, transparent), transparent 100%);
+[data-theme="sepia"] body.has-cursor-light { --ring: rgba(170, 100, 15, 0.95); --sheen: rgba(200, 120, 20, 0.2); }
+[data-theme="dark"] body.has-cursor-light { --ring: rgba(244, 208, 90, 1); --sheen: rgba(232, 190, 60, 0.13); --lit-c: var(--gold); }
+
+/* Spotlight: glowing border segment (masked ring) + soft sheen, both pinned to the pointer via fixed backgrounds. */
+body.has-cursor-light :is(.page-card, .chapter-item, .btn, .tool-btn, .hero-cover-frame) { position: relative; }
+body.has-cursor-light :is(.page-card, .chapter-item, .btn, .tool-btn, .hero-cover-frame)::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px;
+  pointer-events: none; opacity: 0; transition: opacity .25s;
+  background: radial-gradient(circle 240px at var(--at), var(--ring), transparent 100%) fixed;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
 }
-body.has-cursor-light .hero-lede,
-body.has-cursor-light .chapter-label,
-body.has-cursor-light .page-card p:not(.dialogue):not(:first-of-type) {
+body.has-cursor-light .page-card::after { opacity: 1; padding: 2px; background-image: radial-gradient(circle 340px at var(--at), var(--ring), transparent 100%); }
+body.has-cursor-light :is(.chapter-item, .btn, .tool-btn, .hero-cover-frame):hover::after { opacity: 1; }
+body.has-cursor-light .page-card {
+  background-image: radial-gradient(circle 460px at var(--at), var(--sheen), transparent 100%), linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 22%);
+  background-attachment: fixed, scroll;
+}
+[data-theme="dark"] body.has-cursor-light .page-card { background-image: radial-gradient(circle 460px at var(--at), var(--sheen), transparent 100%), linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 20%); }
+body.has-cursor-light :is(.chapter-item, .tool-btn, .btn-quiet, .hero-cover-frame):hover {
+  background-image: radial-gradient(circle 150px at var(--at), var(--sheen), transparent 100%); background-attachment: fixed;
+}
+body.has-cursor-light .btn-primary:hover { background-image: radial-gradient(circle 160px at var(--at), rgba(255, 255, 255, 0.28), transparent 100%); background-attachment: fixed; }
+
+/* Text catches the light: colour pulled toward the accent, never fainter than base. */
+body.has-cursor-light {
+  --lit: radial-gradient(circle 200px at var(--at), color-mix(in srgb, var(--lit-c) 85%, transparent), transparent 100%);
+}
+body.has-cursor-light :is(.hero-lede, .chapter-label, .page-card:not(.is-first) p, .page-card.is-first p:not(:first-of-type)) {
   background-image: var(--lit), linear-gradient(currentColor, currentColor);
   background-attachment: fixed, scroll;
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-/* inline children keep their own colour (links, highlights, emphasis stays lit) */
-body.has-cursor-light :is(.hero-lede, .chapter-label, .page-card p) :is(a, mark) {
-  -webkit-text-fill-color: currentColor;
+/* dialogue keeps its tint as an extra border-box layer (per-layer background-clip) under the clipped text layers */
+body.has-cursor-light :is(.page-card:not(.is-first) p, .page-card.is-first p:not(:first-of-type)).dialogue {
+  background-image: var(--lit), linear-gradient(currentColor, currentColor), linear-gradient(90deg, var(--gold-soft), transparent 72%);
+  background-attachment: fixed, scroll, scroll;
+  -webkit-background-clip: text, text, border-box; background-clip: text, text, border-box;
 }
+[data-theme="dark"] body.has-cursor-light :is(.page-card:not(.is-first) p, .page-card.is-first p:not(:first-of-type)).dialogue { background-image: var(--lit), linear-gradient(currentColor, currentColor), linear-gradient(90deg, rgba(216, 176, 106, 0.10), transparent 72%); }
+/* drop-cap paragraph stays out of text clipping (it cuts the floated ::first-letter); the card spotlight still lights it. Speaker labels keep their colour. */
+body.has-cursor-light .page-card.show-speakers p.dialogue[data-speaker]::before { -webkit-text-fill-color: var(--emerald); }
+/* inline children keep their own colour */
+body.has-cursor-light :is(.hero-lede, .chapter-label, .page-card p) :is(a, mark) { -webkit-text-fill-color: currentColor; }
