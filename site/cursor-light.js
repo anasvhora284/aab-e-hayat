@@ -49,7 +49,21 @@
       body.classList.remove('has-cursor-light');
       root.removeProperty('--mx'); root.removeProperty('--my');
     }
-    function sync() { try { mq.matches ? off() : on(); } catch (e) { off(); } }
+    // User switch (theme menu). Shown only where the effect can run; choice kept in localStorage.
+    var KEY = 'aab-cursor-light';
+    var row = document.getElementById('cursorLightRow'), toggle = document.getElementById('cursorLightToggle');
+    function pref() { try { return localStorage.getItem(KEY) !== 'off'; } catch (e) { return true; } }
+    function sync() {
+      try {
+        if (row) row.hidden = mq.matches;
+        if (toggle) toggle.setAttribute('aria-checked', String(pref()));
+        mq.matches || !pref() ? off() : on();
+      } catch (e) { off(); }
+    }
+    if (toggle) toggle.addEventListener('click', function () {
+      try { localStorage.setItem(KEY, pref() ? 'off' : 'on'); } catch (e) {}
+      sync();
+    });
     sync();
     mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
   } catch (e) { /* effect is optional */ }
