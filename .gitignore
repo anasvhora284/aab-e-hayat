@@ -5,9 +5,8 @@ pipeline/*.log
 pipeline/run_*.out
 .DS_Store
 .playwright-mcp/
-!*.md
-!.gitignore
 
 # Local Netlify folder
 .netlify
 .netlify/
+pipeline/raw_chapters/

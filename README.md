@@ -2,12 +2,14 @@
 
 An offline, installable (PWA) reading site for the 145-chapter *Aab-e-Hayat* Roman English/Hinglish fan translation by Miss__Khan.
 
+Live: https://aabehayat.anasvhora.tech
+
 ## Layout
 
 - `site/` — static PWA, no build step. `data.js` holds the book.
   - `sw.js` precaches the whole book, so it works offline after the first visit (stale-while-revalidate: updates show on the next launch).
   - `manifest.webmanifest` + `icons/` make it installable ("Add to Home screen" / "Install app").
-- `pipeline/` — turns raw Wattpad HTML into `site/data.js`.
+- `pipeline/` — turns raw Wattpad HTML into `site/data.js`. The raw chapter HTML (`pipeline/raw_chapters/`) is not included in this repo.
   - `agy_pipeline.py` — LLM narration/dialogue segmentation via the `agy` CLI, parallel, cached per chapter in `agy_chapters/NNN.json`.
   - `build_site_data.py` — builds `site/data.js` from the caches (falls back to the heuristic `data_preview.json` for missing chapters).
   - `build_data2.py` — original heuristic parser (produces `data_preview.json`).
@@ -50,3 +52,15 @@ Live at https://aabehayat.anasvhora.tech (Netlify site `aab-e-hayat-anasvhora`, 
 ```bash
 netlify deploy --prod --dir site
 ```
+
+## Credits
+
+- **Original novel:** *Aab-e-Hayat* by **Umera Ahmed**.
+- **Roman English / Hinglish translation:** **Miss__Khan** ([Wattpad](https://www.wattpad.com/story/397760034-aab-e-hayat-roman-english-hinglish)).
+- **Reading app, offline PWA and processing pipeline:** **Anas Vhora** ([anasvhora.tech](https://anasvhora.tech)).
+
+The book text belongs to its authors. It is shared here for personal reading only, not for sale or redistribution. If you are a rights holder and want it removed, get in touch via [anasvhora.tech](https://anasvhora.tech) and it will be taken down.
+
+## License
+
+The code (app, styles, service worker, pipeline scripts) is MIT licensed, see [LICENSE](LICENSE). The license does **not** cover the book text in `site/data.js` or `pipeline/agy_chapters/`.
