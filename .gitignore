@@ -10,3 +10,6 @@ pipeline/run_*.out
 .netlify
 .netlify/
 pipeline/raw_chapters/
+pipeline/agy_chapters/
+pipeline/data_preview.json
+pipeline/agywork/ch3_agy_result.json

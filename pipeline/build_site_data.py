@@ -60,7 +60,7 @@ def main():
     args = ap.parse_args()
     meta = json.load(open(RAW_META, encoding='utf-8'))
     parts = meta['parts']
-    old = json.load(open(OLD_DATA, encoding='utf-8'))
+    old = json.load(open(OLD_DATA, encoding='utf-8')) if os.path.exists(OLD_DATA) else []
     old_by_id = {c['id']: c for c in old}
     out = []
     stats = {'chapters': 0, 'llm': 0, 'fallback': 0, 'pages': 0, 'paras': 0, 'dialogues': 0, 'speakers': 0}

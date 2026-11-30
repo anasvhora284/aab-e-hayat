@@ -9,7 +9,7 @@ Live: https://aabehayat.anasvhora.tech
 - `site/` — static PWA, no build step. `data.js` holds the book.
   - `sw.js` precaches the whole book, so it works offline after the first visit (stale-while-revalidate: updates show on the next launch).
   - `manifest.webmanifest` + `icons/` make it installable ("Add to Home screen" / "Install app").
-- `pipeline/` — turns raw Wattpad HTML into `site/data.js`. The raw chapter HTML (`pipeline/raw_chapters/`) is not included in this repo.
+- `pipeline/` — turns raw Wattpad HTML into `site/data.js`. The book text inputs and caches (`pipeline/raw_chapters/`, `pipeline/agy_chapters/`, `pipeline/data_preview.json`) are not included in this repo; only the built `site/data.js` is.
   - `agy_pipeline.py` — LLM narration/dialogue segmentation via the `agy` CLI, parallel, cached per chapter in `agy_chapters/NNN.json`.
   - `build_site_data.py` — builds `site/data.js` from the caches (falls back to the heuristic `data_preview.json` for missing chapters).
   - `build_data2.py` — original heuristic parser (produces `data_preview.json`).
@@ -63,4 +63,4 @@ The book text belongs to its authors. It is shared here for personal reading onl
 
 ## License
 
-The code (app, styles, service worker, pipeline scripts) is MIT licensed, see [LICENSE](LICENSE). The license does **not** cover the book text in `site/data.js` or `pipeline/agy_chapters/`.
+The code (app, styles, service worker, pipeline scripts) is MIT licensed, see [LICENSE](LICENSE). The license does **not** cover the book text in `site/data.js`, which belongs to its authors (see Credits).
