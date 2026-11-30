@@ -1,8 +1,8 @@
 // Precache the whole book on install; serve cache-first, refresh in background
 // (stale-while-revalidate), so new data.js/app.js land on the next launch.
-const CACHE = 'aab-e-hayat-v1';
+const CACHE = 'aab-e-hayat-v2';
 const ASSETS = [
-  './', 'index.html', 'styles.css', 'app.js', 'theme-init.js', 'data.js',
+  './', 'index.html', 'styles.css', 'app.js', 'cursor-light.js', 'theme-init.js', 'data.js',
   'book-cover.jpg', 'cover.svg', 'divider.svg', 'chapter-art.svg',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
 ];

@@ -936,3 +936,39 @@ img { max-width: 100%; display: block; }
   a { color: #000; text-decoration: underline; }
 }
 .hero-resume { margin: 10px 0 0; color: var(--muted); font-size: 10.5px; letter-spacing: 0.04em; }
+
+/* ---------- cursor light (desktop fine pointers only; see cursor-light.js) ---------- */
+.cc-light {
+  position: fixed; top: 0; left: 0; width: 560px; height: 560px;
+  pointer-events: none; z-index: 9999; border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 197, 71, 0.2) 0%, rgba(232, 197, 71, 0.09) 32%, rgba(232, 197, 71, 0) 68%);
+  mix-blend-mode: screen; opacity: 0.85;
+  will-change: transform, opacity; transition: opacity 300ms ease;
+}
+/* screen does nothing on pale paper: warm it with multiply instead */
+[data-theme="light"] .cc-light, [data-theme="sepia"] .cc-light { mix-blend-mode: multiply; opacity: 0.4; }
+.cc-light.is-hover { opacity: 1; }
+[data-theme="light"] .cc-light.is-hover, [data-theme="sepia"] .cc-light.is-hover { opacity: 0.55; }
+.cc-light.is-field { opacity: 0.35; }
+.cc-light.is-read, [data-theme="light"] .cc-light.is-read, [data-theme="sepia"] .cc-light.is-read { opacity: 0.18; }
+.cc-light.is-hidden, [data-theme="light"] .cc-light.is-hidden, [data-theme="sepia"] .cc-light.is-hidden { opacity: 0; }
+
+/* Text catches the light: colour nudged a little toward the accent, never lighter/fainter. */
+body.has-cursor-light {
+  --lit: radial-gradient(circle 170px at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--emerald) 38%, transparent), transparent 100%);
+}
+[data-theme="dark"] body.has-cursor-light, body.has-cursor-light[data-theme="dark"] {
+  --lit: radial-gradient(circle 170px at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--gold) 45%, transparent), transparent 100%);
+}
+body.has-cursor-light .hero-lede,
+body.has-cursor-light .chapter-label,
+body.has-cursor-light .page-card p:not(.dialogue):not(:first-of-type) {
+  background-image: var(--lit), linear-gradient(currentColor, currentColor);
+  background-attachment: fixed, scroll;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+/* inline children keep their own colour (links, highlights, emphasis stays lit) */
+body.has-cursor-light :is(.hero-lede, .chapter-label, .page-card p) :is(a, mark) {
+  -webkit-text-fill-color: currentColor;
+}
